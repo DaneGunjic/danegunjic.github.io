@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dane Gunjić, gameplay programmer</title>
+<meta name="claude:search" content="Portfolio and blog of Dane Gunjić, an Unreal Engine gameplay programmer. Browse games with role and links, filter blog posts by tag, and find contact details. Looks like a clean editor grid with Blueprint-style nodes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: one column, hero with a small node graph, game rows, filterable post list */
+:root{color-scheme:light;--bg:#eef1f5;--surface:#fff;--ink:#17202b;--muted:#566273;--line:#d3dae3;--accent:#1d5bc4;--on-accent:#fff;--event:#a7353d;--float:#2c7a4b;--display:"Chakra Petch",system-ui,sans-serif;--body:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#14181f;--surface:#1c222c;--ink:#e7ecf3;--muted:#9ba8b8;--line:#2e3746;--accent:#77adff;--on-accent:#0d1520;--event:#c4535b;--float:#6cc48d}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#14181f;--surface:#1c222c;--ink:#e7ecf3;--muted:#9ba8b8;--line:#2e3746;--accent:#77adff;--on-accent:#0d1520;--event:#c4535b;--float:#6cc48d}
+*{box-sizing:border-box}[hidden]{display:none!important}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.6 var(--body)}
+h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0;text-wrap:balance}p{margin:0}a{color:var(--accent)}:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding-left:20px;padding-right:20px}section{padding:56px 0 8px;scroll-margin-top:12px}h2{font-size:1.9rem}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding-top:18px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.brand{font:700 1.1rem var(--display);color:var(--ink);text-decoration:none}
+.top nav{display:flex;gap:20px}.top nav a{color:var(--muted);text-decoration:none;font-weight:500}.top nav a:hover{color:var(--accent)}
+.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:center;padding-top:56px;padding-bottom:16px}
+.hero h1{font-size:clamp(2.6rem,7vw,4.2rem)}.role{font:600 1.3rem var(--display);color:var(--accent);margin:10px 0 16px}
+.hero .lead{max-width:46ch;color:var(--muted);font-size:1.1rem}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-block;font:500 .95rem var(--body);padding:10px 18px;border-radius:6px;border:1px solid var(--accent);background:transparent;color:var(--accent);text-decoration:none;cursor:pointer}
+.btn.solid{background:var(--accent);color:var(--on-accent)}
+.node{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;width:min(100%,270px);font:400 .85rem var(--mono);box-shadow:0 6px 18px rgb(0 0 0/.12)}
+.node b{display:block;padding:7px 12px;color:#fff;font-weight:500}.node ul{list-style:none;margin:0;padding:10px 12px}
+.node li{display:flex;align-items:center;gap:8px;padding:2px 0}.node li::before{content:"";width:9px;height:9px;border-radius:50%;border:2px solid var(--float);flex:none}
+.graph svg{display:block;width:100%;height:56px}
+@media (max-width:760px){.hero{grid-template-columns:1fr;padding-top:36px}}
+</style>
+<header class="wrap top">
+  <a class="brand" href="#home">Dane Gunjić</a>
+  <nav aria-label="Main"><a href="#games">Games</a><a href="#blog">Blog</a><a href="#about">About</a></nav>
+</header>
+<div class="wrap hero" id="home">
+  <div>
+    <h1>Dane Gunjić</h1>
+    <p class="role">Unreal Engine gameplay programmer</p>
+    <p class="lead">I build gameplay systems in C++ and Blueprints: inventory, weapons, multiplayer and the UI around them. Based in Serbia.</p>
+    <div class="cta"><a class="btn solid" href="#games">See my games</a><a class="btn" href="#blog">Read the blog</a></div>
+  </div>
+  <div class="graph" aria-hidden="true">
+    <div class="node"><b style="background:var(--event)">Event BeginPlay</b><ul><li>Dane Gunjić</li></ul></div>
+    <svg viewBox="0 0 100 56" preserveAspectRatio="none"><path d="M22 0 C22 36 78 20 78 56" fill="none" stroke="var(--muted)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
+    <div class="node" style="margin-left:auto"><b style="background:#1d5bc4">Build gameplay</b><ul><li>Inventory</li><li>Weapons</li><li>Multiplayer</li><li>UI and animation</li></ul></div>
+  </div>
+</div>
+
+<style>
+.intro{color:var(--muted);margin:8px 0 24px;max-width:60ch}
+.game{display:grid;grid-template-columns:320px 1fr;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:18px}
+.cover{display:block;width:100%;height:100%;min-height:190px;color:var(--accent);background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/20px 20px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/20px 20px}
+.info{padding:22px 24px;display:flex;flex-direction:column;gap:10px}.info h3{font-size:1.5rem}
+.meta{font:400 .82rem var(--mono);color:var(--muted)}
+.info ul{margin:0;padding-left:18px}.links{display:flex;flex-wrap:wrap;gap:18px;font-weight:500}
+.award{align-self:flex-start;border:1px solid var(--float);color:var(--float);border-radius:4px;padding:2px 10px;font:500 .82rem var(--mono)}
+@media (max-width:760px){.game{grid-template-columns:1fr}.cover{height:180px}}
+</style>
+<section class="wrap" id="games">
+  <h2>Games</h2>
+  <p class="intro">A studio project, a game jam entry and a solo arcade shooter.</p>
+
+  <article class="game">
+    <svg class="cover" viewBox="0 0 320 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M62 128C50 90 92 52 140 58s62-24 104 4 34 76-6 98-70 4-112 22-54-20-64-54Z"/><path d="M98 122c-6-24 22-44 52-38s46-14 66 8 8 48-20 56-38 2-60 12-32-14-38-38Z" opacity=".5"/>
+      <circle cx="168" cy="112" r="62" stroke-dasharray="7 7"/><circle cx="168" cy="112" r="5" fill="currentColor"/><path d="M36 34l52 46m0 0-15-3m15 3-4-15"/>
+    </svg>
+    <div class="info">
+      <h3>Cloudburst</h3>
+      <p class="meta">Gameplay programmer · 2021–2026 · Survival and battle royale · by Phobos LLC</p>
+      <p>A survival and battle royale hybrid on a chaotic island, coming to Steam Early Access. My work:</p>
+      <ul><li>Inventory, weapon and multiplayer systems in C++ and Blueprints</li><li>Gameplay UI, animation montages and particle effects</li></ul>
+      <div class="links"><a href="https://store.steampowered.com/app/1773620/Cloudburst/" target="_blank" rel="noopener">View on Steam</a></div>
+    </div>
+  </article>
+
+  <article class="game">
+    <svg class="cover" viewBox="0 0 320 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M0 92q20-14 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0"/><path d="M70 24 188 66v74a15 15 0 0 1-30 0v-8l9 9"/>
+      <path d="M58 178q42-34 96-6l22-18-4 24 8 22-27-14q-50 30-95-8Z" fill="currentColor" fill-opacity=".18"/><circle cx="82" cy="174" r="3" fill="currentColor"/><circle cx="262" cy="44" r="16"/>
+    </svg>
+    <div class="info">
+      <h3>Hook &amp; Spook</h3>
+      <p class="meta">Generalist · 2024 · Fishing mini game · Windows · with Blacknom and Marko</p>
+      <p>Pick up a rod and try to catch some fish, and watch out that you don't become the catch. Made for the Ryan Laley Games Game Jam 2024.</p>
+      <span class="award">#1 most enjoyable of 44 entries</span>
+      <div class="links"><a href="https://blacknom.itch.io/hook-and-spook" target="_blank" rel="noopener">Play on itch.io</a><a href="https://itch.io/jam/ryan-laley-games-game-jam-2024/rate/2927687" target="_blank" rel="noopener">Jam results</a></div>
+    </div>
+  </article>
+
+  <article class="game">
+    <svg class="cover" viewBox="0 0 320 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M160 92l20 40-20-10-20 10Z" fill="currentColor" fill-opacity=".25"/><path d="M160 82V34M172 90l40-40" stroke-dasharray="4 8" stroke-width="4"/>
+      <path d="M150 20h20v20h-20zM214 30h20v20h-20zM70 58h20v20H70zM248 132h20v20h-20zM54 156h20v20H54z"/><circle cx="160" cy="112" r="56" opacity=".35"/>
+      <path d="M36 30h4v4h-4zM112 182h4v4h-4zM282 72h4v4h-4zM214 186h4v4h-4z" fill="currentColor"/>
+    </svg>
+    <div class="info">
+      <h3>Space Patrol</h3>
+      <p class="meta">Solo developer · 2020–2021 · Top-down arcade shooter · Unreal Engine</p>
+      <p>Fight through waves of enemies in a retro pixel-art space shooter. I worked with Blueprints, sound, enemy AI and the user interface.</p>
+      <div class="links"><a href="https://danethebeast.itch.io/space-patrol" target="_blank" rel="noopener">Get it on itch.io</a></div>
+    </div>
+  </article>
+</section>
+
+<style>
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+.chip{font:400 .85rem var(--mono);padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.chip:hover{border-color:var(--accent)}.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.count{font:400 .82rem var(--mono);color:var(--muted);margin-bottom:14px}
+.posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px;align-items:start}
+.post{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.post h3{font-size:1.2rem}.post summary{cursor:pointer;color:var(--accent);font-weight:500}.post details p{margin-top:8px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tags .chip{font-size:.76rem;padding:2px 10px}
+</style>
+<section class="wrap" id="blog">
+  <h2>Blog</h2>
+  <p class="intro" id="intro">No posts yet, so check back soon.</p>
+  <div class="filters" id="filters" role="group" aria-label="Filter posts by tag"></div>
+  <p class="count" id="count" aria-live="polite"></p>
+  <div class="posts" id="posts"></div>
+</section>
+
+<style>
+.about{display:grid;grid-template-columns:1.3fr 1fr;gap:32px;margin-top:16px}
+.about p{margin-bottom:14px;max-width:62ch}
+.contact{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px;align-self:start;display:flex;flex-direction:column;gap:12px}
+.contact h3{font-size:1.2rem}.mail{font-family:var(--mono);font-size:.9rem;overflow-wrap:anywhere}.contact .btn{align-self:flex-start}
+footer{padding-top:40px;padding-bottom:32px;color:var(--muted);font-size:.85rem}
+@media (max-width:760px){.about{grid-template-columns:1fr}}
+</style>
+<section class="wrap" id="about">
+  <h2>About</h2>
+  <div class="about">
+    <div>
+      <p>I studied computer science and informatics at the Faculty of Mathematics, working with C, C++, Java and Python. I also trained as a computer-controlled systems technician, with G-code and 3D modeling.</p>
+      <p>I've been modding since 2015: a tower defense map for Warcraft III, Counter-Strike plugins, Minecraft modpacks and Lua scripts for Tabletop Simulator.</p>
+      <p>I speak fluent English. Away from the keyboard I play board games and badminton.</p>
+    </div>
+    <div class="contact">
+      <h3>Get in touch</h3>
+      <button class="btn" type="button" id="reveal">Show email</button>
+      <span class="mail" id="mail" hidden></span>
+      <button class="btn" type="button" id="copy" hidden>Copy email</button>
+      <a href="https://www.linkedin.com/in/daneg/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://danethebeast.itch.io" target="_blank" rel="noopener">itch.io</a>
+    </div>
+  </div>
+</section>
+<footer class="wrap">© 2026 Dane Gunjić</footer>
+
+<script>
+/* ADD A POST: put a block like this between the [ ] below, newest first,
+   with a comma between blocks. Tags are typed by hand, and a new tag gets
+   its own filter button automatically. date and body are optional.
+
+   { title: "My first post", date: "15 Dec 2026",
+     tags: ["Unreal Engine", "C++"],
+     summary: "One or two lines shown on the card.",
+     body: ["First paragraph.", "Second paragraph."] }
+*/
+const POSTS = [
+];
+
+const key = t => t.trim().toLowerCase();
+const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
+const labels = new Map(), totals = new Map(), active = new Set();
+POSTS.forEach(p => new Map(p.tags.map(t => [key(t), t.trim()])).forEach((label, k) => {
+  if (!labels.has(k)) labels.set(k, label);
+  totals.set(k, (totals.get(k) || 0) + 1);
+}));
+
+function chip(text, k, onClick) {
+  const b = el("button", "chip", text);
+  b.type = "button"; b.dataset.tag = k; b.addEventListener("click", onClick);
+  return b;
+}
+const filters = document.getElementById("filters");
+filters.append(chip("All posts", "", () => { active.clear(); render(); }));
+labels.forEach((label, k) => filters.append(chip(label + " (" + totals.get(k) + ")", k, () => {
+  active.has(k) ? active.delete(k) : active.add(k); render();
+})));
+
+function render() {
+  const shown = POSTS.filter(p => !active.size || p.tags.some(t => active.has(key(t))));
+  const list = document.getElementById("posts");
+  list.replaceChildren(...shown.map(p => {
+    const card = el("article", "post");
+    if (p.date) card.append(el("p", "meta", p.date));
+    card.append(el("h3", "", p.title), el("p", "", p.summary));
+    if (p.body && p.body.length) {
+      const d = el("details"); d.append(el("summary", "", "Read post"), ...p.body.map(t => el("p", "", t))); card.append(d);
+    }
+    const tags = el("div", "tags");
+    p.tags.forEach(t => tags.append(chip(t.trim(), key(t), () => {
+      active.clear(); active.add(key(t)); render();
+      filters.querySelector('[data-tag="' + CSS.escape(key(t)) + '"]').focus();
+    })));
+    card.append(tags);
+    return card;
+  }));
+  filters.querySelectorAll(".chip").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.tag ? active.has(b.dataset.tag) : !active.size)));
+  document.getElementById("count").textContent = "Showing " + shown.length + " of " + POSTS.length + " posts";
+}
+render();
+if (POSTS.length) document.getElementById("intro").textContent = "Pick one or more tags to show only those posts.";
+else filters.hidden = document.getElementById("count").hidden = true;
+
+/* The email is Base64 encoded so simple spam bots can't read it from this file.
+   To change it, put the new address, encoded the same way, inside atob(). */
+const mail = document.getElementById("mail"), reveal = document.getElementById("reveal"), copy = document.getElementById("copy");
+reveal.addEventListener("click", () => {
+  mail.textContent = atob("Z3VuamljLmRhbmVAZ21haWwuY29t");
+  mail.hidden = copy.hidden = false; reveal.hidden = true; copy.focus();
+});
+copy.addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(mail.textContent); copy.textContent = "Copied"; }
+  catch { getSelection().selectAllChildren(mail); copy.textContent = "Selected, press Ctrl+C"; }
+});
+</script>
+</body>
+</html>
